@@ -7,6 +7,9 @@ What's New
    :maxdepth: 1
    :caption: Release Notes
 
+   release-2026.5.0b6
+   release-2026.5.0b5
+   release-2026.5.0b4
    release-2026.5.0b3
    release-2026.5.0b2
    release-2026.5.0b1

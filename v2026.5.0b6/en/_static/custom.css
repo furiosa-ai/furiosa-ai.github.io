@@ -167,12 +167,18 @@ thead p{
   border-bottom: none!important;
 }
 
-.pooling-models-table th{
-  white-space: nowrap;
+.model-architectures-table th{
+  white-space: normal;
 }
 
-.pooling-models-table td:nth-child(2) code.literal,
-.pooling-models-table td:nth-child(2) code.literal .pre{
+.model-architectures-table{
+  width: 100%;
+  min-width: 48rem;
+  table-layout: fixed;
+}
+
+.model-architectures-table code.literal,
+.model-architectures-table code.literal .pre{
   white-space: normal;
   overflow-wrap: anywhere;
 }

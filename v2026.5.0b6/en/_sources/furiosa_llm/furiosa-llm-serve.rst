@@ -640,11 +640,11 @@ Transcription
 =============
 
 Install ``furiosa-llm[audio]`` and the FFmpeg shared libraries on the server.
-Start Qwen3-ASR with the path to its compatible :ref:`FXB`.
+Start Qwen3-ASR using the FuriosaAI model repository.
 
 .. code-block:: sh
 
-    furiosa-llm serve Qwen/Qwen3-ASR-1.7B --fxb /path/to/model.fxb
+    furiosa-llm serve furiosa-ai/Qwen3-ASR-1.7B
 
 Upload one nonempty audio ``file`` and the served ``model`` name as multipart form data.
 From a second terminal, send a local recording named ``speech.wav``.
@@ -652,7 +652,7 @@ From a second terminal, send a local recording named ``speech.wav``.
 .. code-block:: sh
 
     curl http://localhost:8000/v1/audio/transcriptions \
-        -F 'model=Qwen/Qwen3-ASR-1.7B' \
+        -F 'model=furiosa-ai/Qwen3-ASR-1.7B' \
         -F 'file=@speech.wav'
 
 The default JSON response contains the transcript, for example ``{"text": "Hello."}``.
@@ -664,7 +664,7 @@ The OpenAI Python client exposes this field as ``result.text``.
 
     client = OpenAI(base_url="http://localhost:8000/v1", api_key="EMPTY")
     with open("speech.wav", "rb") as audio:
-        result = client.audio.transcriptions.create(model="Qwen/Qwen3-ASR-1.7B", file=audio)
+        result = client.audio.transcriptions.create(model="furiosa-ai/Qwen3-ASR-1.7B", file=audio)
     print(result.text)
 
 .. list-table::

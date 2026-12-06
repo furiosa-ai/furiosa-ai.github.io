@@ -43,7 +43,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=a3416100" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=39f50d33" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=a4500fd9" />
   
   <!-- So that users can add custom icons -->
   <script src="../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
@@ -189,6 +189,9 @@
 <li class="toctree-l1"><a class="reference internal" href="../overview/rngd.html">FuriosaAI RNGD</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../overview/software_stack.html">FuriosaAI’s Software Stack</a></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../whatsnew/index.html">What’s New</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../whatsnew/release-2026.5.0b6.html">Furiosa SDK Release 2026.5.0b6</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../whatsnew/release-2026.5.0b5.html">Furiosa SDK Release 2026.5.0b5</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../whatsnew/release-2026.5.0b4.html">Furiosa SDK Release 2026.5.0b4</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../whatsnew/release-2026.5.0b3.html">Furiosa SDK Release 2026.5.0b3</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../whatsnew/release-2026.5.0b2.html">Furiosa SDK Release 2026.5.0b2</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../whatsnew/release-2026.5.0b1.html">Furiosa SDK Release 2026.5.0b1</a></li>
@@ -214,6 +217,7 @@
 <li class="toctree-l1 has-children"><a class="reference internal" href="supported_models.html">Supported Models</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="models/qwen3.html">Qwen3 (dense)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="models/qwen3-moe.html">Qwen3-MoE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="models/qwen3-asr.html">Qwen3-ASR</a></li>
 <li class="toctree-l2"><a class="reference internal" href="models/bge-m3.html">BGE-M3</a></li>
 <li class="toctree-l2"><a class="reference internal" href="models/e5-mistral.html">E5-Mistral</a></li>
 <li class="toctree-l2"><a class="reference internal" href="models/embeddinggemma-2.html">EmbeddingGemma-2</a></li>
@@ -1177,14 +1181,14 @@ If not specified, all documents are returned in ranked order.</p></td>
 <section id="transcription">
 <span id="audiotranscription"></span><h2>Transcription<a class="headerlink" href="#transcription" title="Link to this heading">#</a></h2>
 <p>Install <code class="docutils literal notranslate"><span class="pre">furiosa-llm[audio]</span></code> and the FFmpeg shared libraries on the server.
-Start Qwen3-ASR with the path to its compatible <a class="reference internal" href="fxb.html#fxb"><span class="std std-ref">Furiosa Executable Bundles (FXB)</span></a>.</p>
-<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>furiosa-llm<span class="w"> </span>serve<span class="w"> </span>Qwen/Qwen3-ASR-1.7B<span class="w"> </span>--fxb<span class="w"> </span>/path/to/model.fxb
+Start Qwen3-ASR using the FuriosaAI model repository.</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>furiosa-llm<span class="w"> </span>serve<span class="w"> </span>furiosa-ai/Qwen3-ASR-1.7B
 </pre></div>
 </div>
 <p>Upload one nonempty audio <code class="docutils literal notranslate"><span class="pre">file</span></code> and the served <code class="docutils literal notranslate"><span class="pre">model</span></code> name as multipart form data.
 From a second terminal, send a local recording named <code class="docutils literal notranslate"><span class="pre">speech.wav</span></code>.</p>
 <div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>curl<span class="w"> </span>http://localhost:8000/v1/audio/transcriptions<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>-F<span class="w"> </span><span class="s1">'model=Qwen/Qwen3-ASR-1.7B'</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>-F<span class="w"> </span><span class="s1">'model=furiosa-ai/Qwen3-ASR-1.7B'</span><span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>-F<span class="w"> </span><span class="s1">'file=@speech.wav'</span>
 </pre></div>
 </div>
@@ -1194,7 +1198,7 @@ The OpenAI Python client exposes this field as <code class="docutils literal not
 
 <span class="n">client</span> <span class="o">=</span> <span class="n">OpenAI</span><span class="p">(</span><span class="n">base_url</span><span class="o">=</span><span class="s2">"http://localhost:8000/v1"</span><span class="p">,</span> <span class="n">api_key</span><span class="o">=</span><span class="s2">"EMPTY"</span><span class="p">)</span>
 <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"speech.wav"</span><span class="p">,</span> <span class="s2">"rb"</span><span class="p">)</span> <span class="k">as</span> <span class="n">audio</span><span class="p">:</span>
-    <span class="n">result</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">audio</span><span class="o">.</span><span class="n">transcriptions</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="s2">"Qwen/Qwen3-ASR-1.7B"</span><span class="p">,</span> <span class="n">file</span><span class="o">=</span><span class="n">audio</span><span class="p">)</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">audio</span><span class="o">.</span><span class="n">transcriptions</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">model</span><span class="o">=</span><span class="s2">"furiosa-ai/Qwen3-ASR-1.7B"</span><span class="p">,</span> <span class="n">file</span><span class="o">=</span><span class="n">audio</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">text</span><span class="p">)</span>
 </pre></div>
 </div>
