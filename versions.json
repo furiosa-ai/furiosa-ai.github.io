@@ -61,18 +61,13 @@
         "preferred": true
     },
     {
-        "name": "2026.5.0-beta.0",
-        "version": "2026.5.0b0",
-        "url": "https://developer.furiosa.ai/v2026.5.0b0/en/"
-    },
-    {
-        "name": "2026.5.0-beta.1",
-        "version": "2026.5.0b1",
-        "url": "https://developer.furiosa.ai/v2026.5.0b1/en/"
-    },
-    {
         "name": "2026.5.0-beta.3",
         "version": "2026.5.0b3",
         "url": "https://developer.furiosa.ai/v2026.5.0b3/en/"
+    },
+    {
+        "name": "2026.5.0-beta.6",
+        "version": "2026.5.0b6",
+        "url": "https://developer.furiosa.ai/v2026.5.0b6/en/"
     }
 ]
