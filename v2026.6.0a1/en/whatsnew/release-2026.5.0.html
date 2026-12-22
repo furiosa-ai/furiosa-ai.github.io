@@ -1,0 +1,1034 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-0HTTHGM3MD"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-0HTTHGM3MD');
+    </script>
+    
+    <title>Furiosa SDK Release 2026.5.0 &#8212; FuriosaAI Developer Center 2026.6.0a1 documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=a3416100" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=a4500fd9" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="../_static/documentation_options.js?v=9a5cdc9c"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'whatsnew/release-2026.5.0';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.16.1';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/furiosa-ai/furiosa-ai.github.io/refs/heads/main/versions.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2026.6.0a1';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            true;
+        </script>
+    <link rel="icon" href="../_static/favicon.png"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Furiosa SDK Release 2026.4.0" href="release-2026.4.0.html" />
+    <link rel="prev" title="What’s New" href="index.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="2026.6.0a1" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/doc-logo-dark.svg" class="logo__image only-light" alt=""/>
+    <img src="../_static/doc-logo-light.svg" class="logo__image only-dark pst-js-only" alt=""/>
+  
+  
+    <p class="title logo__title">
+            <div class='sidebar-title mr-auto'>
+                Furiosa Docs
+            </div>
+        </p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Overview</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../overview/rngd.html">FuriosaAI RNGD</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../overview/software_stack.html">FuriosaAI’s Software Stack</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">What’s New</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">Furiosa SDK Release 2026.5.0</a></li>
+<li class="toctree-l2"><a class="reference internal" href="release-2026.4.0.html">Furiosa SDK Release 2026.4.0</a></li>
+<li class="toctree-l2"><a class="reference internal" href="release-2026.3.0.html">Furiosa SDK Release 2026.3.0</a></li>
+<li class="toctree-l2"><a class="reference internal" href="release-2026.2.0.html">Furiosa SDK Release 2026.2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="release-2026.1.0.html">Furiosa SDK Release 2026.1</a></li>
+<li class="toctree-l2"><a class="reference internal" href="release-2025.html">Release Notes for Furiosa SDK Release 2025.X</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../overview/roadmap.html">Roadmap</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Get Started</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../get_started/prerequisites.html">Installing Prerequisites</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../get_started/furiosa_llm.html">Quick Start with Furiosa-LLM</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../get_started/upgrade_guide.html">Upgrading FuriosaAI’s Software</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Furiosa-LLM</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../furiosa_llm/intro.html">Furiosa-LLM</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../furiosa_llm/supported_models.html">Supported Models</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../furiosa_llm/models/qwen3.html">Qwen3 (dense)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../furiosa_llm/models/qwen3-moe.html">Qwen3-MoE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../furiosa_llm/models/qwen3-asr.html">Qwen3-ASR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../furiosa_llm/models/bge-m3.html">BGE-M3</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../furiosa_llm/models/e5-mistral.html">E5-Mistral</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../furiosa_llm/models/embeddinggemma-2.html">EmbeddingGemma-2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../furiosa_llm/models/bge-reranker-v2-m3.html">BGE Reranker v2 M3</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../furiosa_llm/models/harrier-oss-v1.html">Harrier OSS v1</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../furiosa_llm/models/qwen3-embedding.html">Qwen3-Embedding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../furiosa_llm/models/qwen3-reranker.html">Qwen3-Reranker</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../furiosa_llm/models/qwen2.5-vl.html">Qwen2.5-VL</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../furiosa_llm/models/qwen3-vl.html">Qwen3-VL</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../furiosa_llm/models/qwen3.5.html">Qwen3.5 / Qwen3.6 / Qwen3.8</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../furiosa_llm/models/gemma-3.html">Gemma 3</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../furiosa_llm/models/gemma-4.html">Gemma 4</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../furiosa_llm/models/llama-3.1.html">Llama 3.1</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../furiosa_llm/models/llama-3.3.html">Llama 3.3</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../furiosa_llm/models/lfm2.5.html">LFM2.5</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../furiosa_llm/models/mistral-nemo.html">Mistral NeMo</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../furiosa_llm/models/ricursive.html">Ricursive</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../furiosa_llm/models/gpt-oss.html">GPT-OSS</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../furiosa_llm/models/exaone-4.0.html">EXAONE 4.0</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../furiosa_llm/models/exaone-4.5.html">EXAONE 4.5</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../furiosa_llm/models/k-exaone.html">K-EXAONE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../furiosa_llm/models/solar-open.html">Solar Open</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../furiosa_llm/models/solar-mini4.html">Solar Mini 4</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../furiosa_llm/furiosa-llm-serve.html">OpenAI-Compatible Server</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../furiosa_llm/responses-api.html">Responses API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../furiosa_llm/toolcalling.html">Tool Calling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../furiosa_llm/structured-output.html">Structured Output</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../furiosa_llm/vision-language.html">Vision-Language Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../furiosa_llm/performance-optimization.html">Performance Optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../furiosa_llm/prefix-caching.html">Prefix Caching</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../furiosa_llm/hierarchical-prefix-caching.html">Hierarchical Prefix Caching</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../furiosa_llm/overlap-scheduling.html">Overlap Scheduling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../furiosa_llm/hybrid-kv-cache.html">Hybrid KV Cache Management</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../furiosa_llm/data-parallel-routing.html">Data-Parallel Routing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../furiosa_llm/fxb.html">Furiosa Executable Bundles (FXB)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../furiosa_llm/model-parallelism.html">Model Parallelism</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../furiosa_llm/reference.html">API Reference</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../furiosa_llm/reference/llm.html">LLM class</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../furiosa_llm/reference/sampling_params.html">SamplingParams class</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../furiosa_llm/reference/pooling_params.html">PoolingParams class</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../furiosa_llm/reference/llm_engine.html">LLMEngine class</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../furiosa_llm/reference/async_llm_engine.html">AsyncLLMEngine class</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../furiosa_llm/examples.html">Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../furiosa_llm/examples/llm_chat.html">Chat</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../furiosa_llm/examples/llm_embed.html">Embedding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../furiosa_llm/examples/llm_score.html">Scoring (Similarity Scoring)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../furiosa_llm/examples/llm_rerank.html">Reranking (Document Reranking)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../furiosa_llm/examples/online_chat_completion_logprobs.html">OpenAI-Compatible API with Logprobs</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../furiosa_llm/k8s_deployment.html">Deploying Furiosa-LLM on Kubernetes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../furiosa_llm/mooncake_deployment.html">Using Mooncake with Furiosa-LLM</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Cloud Native Toolkit</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../cloud_native_toolkit/intro.html">Cloud Native Toolkit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cloud_native_toolkit/container.html">Container Support</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../cloud_native_toolkit/kubernetes.html">Kubernetes Plugins</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../cloud_native_toolkit/kubernetes/feature_discovery.html">Installing Furiosa Feature Discovery</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cloud_native_toolkit/kubernetes/device_plugin.html">Installing Furiosa Device Plugin</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cloud_native_toolkit/kubernetes/dra_driver.html">Installing Furiosa DRA Driver</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cloud_native_toolkit/kubernetes/metrics_exporter.html">Installing Furiosa Metrics Exporter</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cloud_native_toolkit/kubernetes/npu_operator.html">Installing Furiosa NPU Operator</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../cloud_native_toolkit/llm_d.html">Deploying Furiosa-LLM with llm-d</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Device Management</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../device_management/system_management_interface.html">Furiosa SMI</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../device_management/system_management_interface/furiosa_smi_cli.html">Furiosa SMI CLI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../device_management/system_management_interface/furiosa_smi_lib.html">Furiosa SMI Library</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../device_management/host_tuning.html">Host PCI Optimization Tuning</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Tutorials and Examples</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference external" href="https://github.com/furiosa-ai/sdk-cookbook">FuriosaAI SDK CookBook</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Customer Support</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference external" href="https://forums.furiosa.ai">Forums</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://furiosa-ai.atlassian.net/servicedesk/customer/portals/">Customer Support</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Other Links</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference external" href="https://furiosa.ai">FuriosaAI Homepage</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://furiosa-ai.github.io/docs/latest/en/">Furiosa Gen 1 NPU SDK Doc</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item"><img id='furiosa_logo' width="100" /></div>
+      <div class="sidebar-primary-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026 FuriosaAI Inc.
+      <br/>
+    
+  </p>
+</div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button></div>
+      
+        <div class="header-article-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+      
+        <div class="header-article-item"><button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Furiosa SDK Release 2026.5.0</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2>  </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#highlights">Highlights</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#linear-attention-with-kv-and-ssm-caching">Linear Attention with KV and SSM Caching</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#expanded-model-and-modality-support">Expanded Model and Modality Support</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#automatic-fxb-discovery-by-architecture-fingerprint">Automatic FXB Discovery by Architecture Fingerprint</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#serving-performance-and-memory-efficiency">Serving Performance and Memory Efficiency</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#openai-api-and-structured-output-improvements">OpenAI API and Structured Output Improvements</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#python-3-11-is-now-the-minimum-version">Python 3.11 Is Now the Minimum Version</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#all-changes">All Changes</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#furiosa-llm">Furiosa-LLM</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#model-support">Model Support</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#audio-and-video">Audio and Video</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#engine-and-performance">Engine and Performance</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#caching-and-experimental-decoding">Caching and Experimental Decoding</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#api-and-usability">API and Usability</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#bug-fixes">Bug Fixes</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fxb-and-compiler-tooling">FXB and Compiler Tooling</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#device-runtime">Device Runtime</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#breaking-changes-and-compatibility">Breaking Changes and Compatibility</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="furiosa-sdk-release-2026-5-0">
+<span id="release2026-5-0"></span><h1>Furiosa SDK Release 2026.5.0<a class="headerlink" href="#furiosa-sdk-release-2026-5-0" title="Link to this heading">#</a></h1>
+<p><strong>Furiosa SDK 2026.5.0</strong> brings prefix caching and host memory offload to
+linear attention models. Furiosa-LLM also adds speech transcription and
+video input, finds compiled bundles for original Hugging Face checkpoints,
+and uses NPU sampling by default.</p>
+<p>This page covers changes since <a class="reference internal" href="release-2026.4.0.html"><span class="doc">2026.4.0</span></a>.
+Before upgrading, review <a class="reference internal" href="#release2026-5-0-breakingchanges"><span class="std std-ref">Breaking Changes and Compatibility</span></a>.</p>
+<section id="highlights">
+<h2>Highlights<a class="headerlink" href="#highlights" title="Link to this heading">#</a></h2>
+<section id="linear-attention-with-kv-and-ssm-caching">
+<h3>Linear Attention with KV and SSM Caching<a class="headerlink" href="#linear-attention-with-kv-and-ssm-caching" title="Link to this heading">#</a></h3>
+<p>Furiosa-LLM can now reuse a prompt prefix across all layers of
+<strong>Qwen3.6-27B-FP8</strong>. In each group of four layers, three use Gated DeltaNet
+linear attention. As tokens arrive, each of these layers updates a
+fixed-size recurrent matrix and a short convolution history. Furiosa-LLM
+stores both in its state space model (SSM) cache. The fourth layer uses
+full attention, so its KV cache grows by one key and one value per token.</p>
+<p>Furiosa-LLM tracks KV blocks and SSM snapshots in the same radix tree.
+It can reuse a prefix only up to a point where both are available.
+If two prompts share 3,000 tokens and the last matching snapshot is at
+token 2,048, the engine recomputes the remaining 952 shared tokens.
+By default, the engine saves snapshots after each prefill or extend step
+and when generation finishes. A shorter <code class="docutils literal notranslate"><span class="pre">--ssm-state-interval</span></code> reduces
+recomputation but uses more snapshot slots.</p>
+<p>The data-parallel router weighs the prefix each replica can reuse
+against its load. HiCache can move both KV blocks and SSM snapshots
+between NPU and host memory (L1 and L2). Experimental layerwise reload
+lets earlier layers run while later layers’ state is still in transit.
+SSM models do not yet support L3 caching, disaggregated prefill and
+decode, speculative decoding, or experimental aggressive batching.</p>
+<p>During decoding, the default eager scheduler updates each request’s
+private SSM state in place. This leaves room for more concurrent requests
+when state memory limits the batch size. On dense Qwen3.5-family models,
+experimental <strong>ReplaySSM</strong> reduces memory traffic by buffering updates
+and applying them periodically to the recurrent matrix. On two RNGD cards,
+Qwen3.6-27B FP8 with ReplaySSM and overlap scheduling delivered <strong>9.2%</strong>
+higher output throughput than default eager scheduling at 128 concurrent
+requests. Each request had about 1K input and 1K output tokens.
+Single-request throughput fell by 5.1%.</p>
+</section>
+<section id="expanded-model-and-modality-support">
+<h3>Expanded Model and Modality Support<a class="headerlink" href="#expanded-model-and-modality-support" title="Link to this heading">#</a></h3>
+<p><strong>Qwen3-ASR-1.7B</strong> transcribes multilingual speech on one RNGD card.
+The server detects the language, splits long recordings at low-energy
+points, and joins the transcripts in order. Install <code class="docutils literal notranslate"><span class="pre">furiosa-llm[audio]</span></code>
+and the FFmpeg shared libraries. The following example sends a recording
+to the OpenAI-compatible <a class="reference internal" href="../furiosa_llm/furiosa-llm-serve.html#audiotranscription"><span class="std std-ref">transcription endpoint</span></a>
+and returns the transcript in the JSON <code class="docutils literal notranslate"><span class="pre">text</span></code> field.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Start the server.</span>
+furiosa-llm<span class="w"> </span>serve<span class="w"> </span>Qwen/Qwen3-ASR-1.7B
+
+<span class="c1"># In a second terminal, upload a local recording.</span>
+curl<span class="w"> </span>http://localhost:8000/v1/audio/transcriptions<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-F<span class="w"> </span><span class="s1">'model=Qwen/Qwen3-ASR-1.7B'</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-F<span class="w"> </span><span class="s1">'file=@speech.wav'</span>
+</pre></div>
+</div>
+<p>The new linear attention models include the dense Qwen3.6-27B-FP8 and
+Qwen3.8-27B-FP8, the mixture-of-experts Qwen3.6-35B-A3B-FP8, and
+Qwen3.5-0.8B, which runs on four processing elements of one RNGD card.
+These models have experimental support and accept video, images, and
+text. Qwen3-VL also gains video input. It now looks up text embeddings
+on the NPU, so the host transfers only the visual embeddings.
+New <a class="reference internal" href="../furiosa_llm/supported_models.html#supportedmodels"><span class="std std-ref">contributed models</span></a> include olmOCR-2 for
+document recognition, MedGemma 27B for image and text input, and
+EmbeddingGemma-2 for text embeddings.</p>
+<p><strong>Gemma 4 31B FP8</strong> now supports a 65,536-token context on two RNGD
+cards with <code class="docutils literal notranslate"><span class="pre">--tensor-parallel-size</span> <span class="pre">16</span></code>. On four cards
+(<code class="docutils literal notranslate"><span class="pre">--tensor-parallel-size</span> <span class="pre">32</span></code>), Furiosa-LLM balances memory between
+the global and sliding-window KV caches so the model can use its full
+<strong>262,144-token context</strong> when memory permits. Both configurations
+default to a BF16 KV cache. On four cards, the experimental
+<code class="docutils literal notranslate"><span class="pre">--kv-cache-dtype</span> <span class="pre">fp8</span></code> option selects a contributed FP8 KV cache variant.</p>
+</section>
+<section id="automatic-fxb-discovery-by-architecture-fingerprint">
+<h3>Automatic FXB Discovery by Architecture Fingerprint<a class="headerlink" href="#automatic-fxb-discovery-by-architecture-fingerprint" title="Link to this heading">#</a></h3>
+<p>For <a class="reference internal" href="../furiosa_llm/supported_models.html#supportedmodels"><span class="std std-ref">supported models</span></a>, <strong>use the original Hugging
+Face model ID</strong> with <code class="docutils literal notranslate"><span class="pre">furiosa-llm</span> <span class="pre">serve</span></code> or Python <code class="docutils literal notranslate"><span class="pre">LLM</span></code>. The server
+uses that ID as its default model name, so you can pass it unchanged in
+the <code class="docutils literal notranslate"><span class="pre">model</span></code> field of OpenAI-compatible requests. The original repository
+supplies the weights, tokenizer, and processor even when another repository
+provides the <a class="reference internal" href="../furiosa_llm/fxb.html#fxbselection"><span class="std std-ref">Furiosa Executable Bundle (FXB)</span></a>.
+If the original repository has no FXB index and the local cache has no
+match, Furiosa-LLM searches the SDK catalog by architecture fingerprint.
+The fingerprint covers model dimensions, attention settings, and
+quantization format, so checkpoints that differ only in weights can
+share an FXB. Furiosa-LLM pins each repository to one commit and downloads
+only the FXB selected for your tensor parallel size and KV cache dtype.
+Once the model files and bundle are cached, you can reuse them with
+<code class="docutils literal notranslate"><span class="pre">HF_HUB_OFFLINE=1</span></code>.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Serve Gemma 4 using Red Hat's original model ID.</span>
+furiosa-llm<span class="w"> </span>serve<span class="w"> </span>RedHatAI/gemma-4-31B-it-FP8-block
+</pre></div>
+</div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">furiosa_llm</span><span class="w"> </span><span class="kn">import</span> <span class="n">LLM</span>
+
+<span class="c1"># Load the Thinking variant directly from Qwen's repository.</span>
+<span class="n">llm</span> <span class="o">=</span> <span class="n">LLM</span><span class="p">(</span><span class="s2">"Qwen/Qwen3-VL-4B-Thinking"</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="serving-performance-and-memory-efficiency">
+<h3>Serving Performance and Memory Efficiency<a class="headerlink" href="#serving-performance-and-memory-efficiency" title="Link to this heading">#</a></h3>
+<p>Rebalancing memory between the global and sliding-window KV caches lets
+<strong>Gemma 4 31B FP8</strong> process more long prompts concurrently. We tested
+32 concurrent requests on four RNGD cards, each request with 8K input
+tokens and 1,024 output tokens. The new allocation increased output
+throughput by <strong>18.5%</strong>, from 311.1 to 368.7 tokens/s. Median time to
+first token fell from <strong>56.2 to 11.1 seconds</strong>. With 8K input tokens
+and only 128 output tokens, throughput was essentially unchanged.</p>
+<p>During decoding, experimental <strong>merged decode kernels</strong> let Qwen3 MoE
+and Qwen3.5 FP8 dense models run four layers in one kernel launch with a
+compatible FXB. <strong>NPU sampling</strong> now runs by default even for requests
+that ask for output <code class="docutils literal notranslate"><span class="pre">logprobs</span></code>. The engine skips transferring the full
+vocabulary logits when no request needs them on the host. With 64
+concurrent requests (about 1K input and 512 output tokens each), top-k
+and top-p sampling on the NPU delivered <strong>15.5%</strong> higher output throughput
+than host sampling on both Llama 3.1 8B Instruct FP8 (one RNGD card) and
+Gemma 4 31B FP8 (four cards). Single-request greedy decoding took slightly
+longer per token.</p>
+<p>The server renders chat templates and tokenizes prompts in a dedicated
+thread pool. During prefill, even a 4,096-token prompt needs just one
+vocabulary projection unless the request asks for prompt log probabilities.
+In disaggregated serving, the overlap scheduler skips a redundant decode
+step on the prefill worker. In a GPT-OSS-20B test with one prefill worker,
+one decode worker, and prefix caching off, skipping this step reduced mean
+time to first token by <strong>12.2%</strong> for a burst of 16 requests with 1K-token
+prompts. A single request saw no improvement.</p>
+<p>In a GPT-OSS-120B benchmark on four RNGD cards, an optimization to
+weight loading cut the time from process start to a successful
+<code class="docutils literal notranslate"><span class="pre">/health</span></code> check from <strong>97.3 to 30.2 seconds</strong>. The server’s resident
+host memory after a 256-token generation request fell from <strong>72 GB
+to 6.6 GB</strong>.</p>
+</section>
+<section id="openai-api-and-structured-output-improvements">
+<h3>OpenAI API and Structured Output Improvements<a class="headerlink" href="#openai-api-and-structured-output-improvements" title="Link to this heading">#</a></h3>
+<p>Control how much reasoning a model performs with <code class="docutils literal notranslate"><span class="pre">reasoning_effort</span></code> in
+Chat Completions or <code class="docutils literal notranslate"><span class="pre">reasoning.effort</span></code> in the
+<a class="reference internal" href="../furiosa_llm/responses-api.html#responsesapireference"><span class="std std-ref">Responses API</span></a>. Supported values depend on
+the model. The <a class="reference internal" href="../furiosa_llm/models/gpt-oss.html#furiosa-llm-model-gpt-oss-reasoning-effort"><span class="std std-ref">GPT-OSS example</span></a>
+shows how to request high reasoning effort. For interleaved thinking,
+pass the assistant’s <a class="reference internal" href="../furiosa_llm/furiosa-llm-serve.html#reasoning"><span class="std std-ref">reasoning field</span></a> back on the next
+turn if the template supports it. Set <code class="docutils literal notranslate"><span class="pre">return_prompt_text</span></code> to <code class="docutils literal notranslate"><span class="pre">true</span></code>
+in Chat Completions to <a class="reference internal" href="../furiosa_llm/furiosa-llm-serve.html#chattemplates"><span class="std std-ref">inspect the rendered prompt</span></a>.</p>
+<p>To receive at most one tool call per turn in either API, set
+<code class="docutils literal notranslate"><span class="pre">parallel_tool_calls</span></code> to <code class="docutils literal notranslate"><span class="pre">false</span></code>. See the
+<a class="reference internal" href="../furiosa_llm/furiosa-llm-serve.html#toolcallingserver"><span class="std std-ref">tool calling example</span></a> for server setup and a
+Python client request. With XGrammar, you can
+<a class="reference internal" href="../furiosa_llm/structured-output.html#maxwhitespacecnt"><span class="std std-ref">limit consecutive whitespace</span></a> in JSON output,
+including tool arguments. For example, setting
+<code class="docutils literal notranslate"><span class="pre">&quot;structured_outputs&quot;:</span> <span class="pre">{&quot;max_whitespace_cnt&quot;:</span> <span class="pre">2}</span></code> allows up to two
+whitespace characters between JSON tokens. In Completions and Chat
+Completions, use <code class="docutils literal notranslate"><span class="pre">repetition_detection</span></code> to stop repeated token sequences.
+The <a class="reference internal" href="../furiosa_llm/reference/sampling_params.html#repetitiondetection"><span class="std std-ref">repetition detection example</span></a> shows how
+to set the pattern length and repeat count, then check the stop reason.</p>
+</section>
+<section id="python-3-11-is-now-the-minimum-version">
+<h3>Python 3.11 Is Now the Minimum Version<a class="headerlink" href="#python-3-11-is-now-the-minimum-version" title="Link to this heading">#</a></h3>
+<p>Furiosa-LLM drops support for Python 3.10, which has reached end of life.
+A recent <a class="reference external" href="https://github.com/fastapi/fastapi/security/advisories/GHSA-f56c-v883-vx8r">FastAPI vulnerability</a>
+could let requests with many parameters block a server worker. To ship
+the fix without delay, we upgraded to FastAPI 0.163.2, which requires
+Python 3.11 or later. Inference supports Python 3.11 through 3.14.
+Compiling FXBs with TCL requires Python 3.12 or later.</p>
+</section>
+</section>
+<section id="all-changes">
+<span id="release2026-5-0-allchanges"></span><h2>All Changes<a class="headerlink" href="#all-changes" title="Link to this heading">#</a></h2>
+<section id="furiosa-llm">
+<h3>Furiosa-LLM<a class="headerlink" href="#furiosa-llm" title="Link to this heading">#</a></h3>
+<section id="model-support">
+<h4>Model Support<a class="headerlink" href="#model-support" title="Link to this heading">#</a></h4>
+<ul class="simple">
+<li><p>Added image-and-text serving, reasoning, and tool calling for
+Qwen3.5-0.8B, Qwen3.6-27B-FP8, Qwen3.6-35B-A3B-FP8, and
+Qwen3.8-27B-FP8. Support remains experimental; the 0.8B model runs in BF16
+using four processing elements of a single RNGD NPU.</p></li>
+<li><p>Added image-and-text serving for MedGemma 4B and support for the licensed
+Solar Mini 4 checkpoint with reasoning and tool calling.</p></li>
+<li><p>Added support for Mistral NeMo checkpoints with ModelOpt static FP8
+quantization. For per-tensor FP8 checkpoints, the experimental
+<code class="docutils literal notranslate"><span class="pre">--experimental-enable-fp8-max-scale-requant</span></code> option or Python
+<code class="docutils literal notranslate"><span class="pre">LLM(fp8_max_scale_requant=True)</span></code> applies vLLM-style requantization
+to fused projections. This can slightly reduce precision and is off by
+default.</p></li>
+<li><p>Added two-card support for Gemma 4 31B FP8 with a 65,536-token context,
+and a contributed four-card FP8 KV-cache variant of
+<code class="docutils literal notranslate"><span class="pre">RedHatAI/gemma-4-31B-it-FP8-block</span></code>.</p></li>
+<li><p>Added contributed language models <code class="docutils literal notranslate"><span class="pre">Qwen/Qwen3-4B-FP8</span></code>,
+<code class="docutils literal notranslate"><span class="pre">K-intelligence/Midm-2.0-Base-Instruct</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">LiquidAI/LFM2.5-24B-A2B-FP8</span></code>. Contributed support for
+<code class="docutils literal notranslate"><span class="pre">ricursiveAI/Ripple-65B-Preview-NVFP4</span></code> remains experimental and does not
+include reasoning parsing.</p></li>
+<li><p>Added contributed vision-language models
+<code class="docutils literal notranslate"><span class="pre">allenai/olmOCR-2-7B-1025-FP8</span></code> and <code class="docutils literal notranslate"><span class="pre">google/medgemma-27b-it</span></code>.</p></li>
+<li><p>Added text embeddings for <code class="docutils literal notranslate"><span class="pre">google/embeddinggemma-2</span></code> through
+<code class="docutils literal notranslate"><span class="pre">/v1/embeddings</span></code>. Image and audio embeddings are unsupported.</p></li>
+</ul>
+</section>
+<section id="audio-and-video">
+<h4>Audio and Video<a class="headerlink" href="#audio-and-video" title="Link to this heading">#</a></h4>
+<ul class="simple">
+<li><p>Added multilingual speech recognition with <code class="docutils literal notranslate"><span class="pre">Qwen/Qwen3-ASR-1.7B</span></code> through
+<code class="docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/v1/audio/transcriptions</span></code>, including language and context hints and
+JSON or plain-text responses. Install <code class="docutils literal notranslate"><span class="pre">furiosa-llm[audio]</span></code> and FFmpeg
+shared libraries; see <a class="reference internal" href="../furiosa_llm/furiosa-llm-serve.html#audiotranscription"><span class="std std-ref">Transcription</span></a>.</p></li>
+<li><p>Added automatic splitting of long recordings. <code class="docutils literal notranslate"><span class="pre">max_completion_tokens</span></code>
+limits the output for each chunk. When a chunk reaches the limit, the
+server returns the text generated for that chunk so far.</p></li>
+<li><p>Added <code class="docutils literal notranslate"><span class="pre">--max-audio-upload-size-mb</span></code> to change the default 25 MiB upload
+limit. Streaming, timestamps, and subtitle formats are unsupported.</p></li>
+<li><p>Added video input through the server and Python APIs for Qwen3-VL and
+models using the Qwen3.5 dense and MoE architectures. Frame-sampling
+controls and preprocessing caching include reuse through UUID references.
+Decoding video URLs requires <code class="docutils literal notranslate"><span class="pre">furiosa-llm[video]</span></code> and FFmpeg shared
+libraries. See the <a class="reference internal" href="../furiosa_llm/vision-language.html#visionlanguagemodels"><span class="std std-ref">video input examples</span></a>.</p></li>
+</ul>
+</section>
+<section id="engine-and-performance">
+<h4>Engine and Performance<a class="headerlink" href="#engine-and-performance" title="Link to this heading">#</a></h4>
+<ul class="simple">
+<li><p>Enabled NPU sampling by default for generative models and added output
+token log-probability reporting. Speculative decoding automatically uses
+host sampling. See <a class="reference internal" href="#release2026-5-0-breakingchanges"><span class="std std-ref">Breaking Changes and Compatibility</span></a> for configuration.</p></li>
+<li><p>Added overlap scheduling for vision-language models. Looking up text
+embeddings on the NPU lets Qwen3-VL prefetch inputs when using overlap
+scheduling with NPU sampling.</p></li>
+<li><p>Reduced mean GPT-OSS-120B model loading time from 22.3 s to 18.1 s in a
+separate benchmark by arranging weights for contiguous transfers to
+each NPU. This measurement covers only the weight-loading stage.</p>
+</li>
+<li><p>Reduced prefill computation by calculating logits only for tokens that
+need sampling or prompt log probabilities. Improved profile-guided
+scheduling for linear attention and different batch and context sizes.</p></li>
+<li><p>Improved prefill efficiency in disaggregated serving with overlap
+scheduling. In a GPT-OSS-20B benchmark with one prefill worker, one decode
+worker, and 16 simultaneous requests with 1K-token inputs and prefix
+caching disabled, mean time to first token decreased by 12.2%
+(1,106 ms to 971 ms).</p>
+</li>
+<li><p>Reduced request-processing overhead by reusing tokenizer vocabularies
+across requests. Set <code class="docutils literal notranslate"><span class="pre">--prompt-processing-threads</span></code> to size the dedicated
+thread pool for prompt rendering and tokenization (default 2).</p></li>
+<li><p>Refactored multimodal preprocessing and generation, request lifecycle
+management, and cache transfers across eager and overlap scheduling.</p></li>
+<li><p>Added CPU pinning for NPU I/O threads through <code class="docutils literal notranslate"><span class="pre">--npu-io-cpus</span></code> and the
+Python <code class="docutils literal notranslate"><span class="pre">LLM(npu_io_cpus=...)</span></code> argument.</p></li>
+</ul>
+</section>
+<section id="caching-and-experimental-decoding">
+<h4>Caching and Experimental Decoding<a class="headerlink" href="#caching-and-experimental-decoding" title="Link to this heading">#</a></h4>
+<ul class="simple">
+<li><p>Added prefix caching, configurable state snapshots, and cache-aware
+data-parallel routing for SSM models. Set <code class="docutils literal notranslate"><span class="pre">--ssm-state-interval</span></code> or
+Python <code class="docutils literal notranslate"><span class="pre">PrefixCacheConfig.ssm_state_interval</span></code> to a positive multiple
+of the model’s SSM chunk size to save intermediate snapshots.</p></li>
+<li><p>Added <code class="docutils literal notranslate"><span class="pre">--ssm-full-memory-ratio</span></code> to split cache memory between SSM
+snapshots and KV blocks. The default value of <code class="docutils literal notranslate"><span class="pre">1.0</span></code> targets an even
+split. Use <code class="docutils literal notranslate"><span class="pre">--ssm-state-cache-size</span></code> instead to set a fixed slot count.</p></li>
+<li><p>Reduced SSM state memory use during eager decoding by reusing each
+request’s state slot after the first decode step.</p></li>
+<li><p>Added SSM-state offload and reload through HiCache’s host-memory tier,
+including layerwise reload with
+<code class="docutils literal notranslate"><span class="pre">--experimental-kv-offload-overlap-l2-reload</span></code>. SSM models do not support
+L3 caching, prefill/decode disaggregation, or speculative decoding.</p></li>
+<li><p>Added L3 backup and prefetch with overlap scheduling and preserved
+generated answers for prefix reuse in later conversation turns.
+Improved cache-transfer memory use and reduced redundant transfers.</p></li>
+<li><p>Added experimental ReplaySSM decoding for Qwen3.5-family dense models
+with eager and overlap scheduling. Use <code class="docutils literal notranslate"><span class="pre">--experimental-use-replayssm</span></code>
+or Python <code class="docutils literal notranslate"><span class="pre">SchedulerConfig.replayssm_config</span></code> with a compatible FXB.
+ReplaySSM cannot run with speculative decoding or merged kernels.</p></li>
+<li><p>Added experimental merged decode-kernel execution for Qwen3 MoE and
+Qwen3.5 FP8 dense models through <code class="docutils literal notranslate"><span class="pre">--experimental-enable-merged-kernels</span></code>
+and Python <code class="docutils literal notranslate"><span class="pre">LLM(enable_merged_kernels=True)</span></code>. A compatible FXB is required;
+this option is disabled by default.</p></li>
+<li><p>Added image input for EXAONE 4.5 MTP decoding. With a multimodal
+draft model, the target and draft must use the same FXB and matching
+input layouts. Qwen vision-language models do not support MTP.</p></li>
+<li><p>Added overlap scheduling for speculative decoding with an independent
+draft model and a text-only target. Multimodal speculation and embedded
+MTP still require eager scheduling.</p></li>
+</ul>
+</section>
+<section id="api-and-usability">
+<h4>API and Usability<a class="headerlink" href="#api-and-usability" title="Link to this heading">#</a></h4>
+<ul class="simple">
+<li><p>Expanded reasoning-effort control through <code class="docutils literal notranslate"><span class="pre">reasoning_effort</span></code> in Chat
+Completions and <code class="docutils literal notranslate"><span class="pre">reasoning.effort</span></code> in the Responses API. Support and
+accepted values depend on the model’s chat template.</p></li>
+<li><p>Added support for <code class="docutils literal notranslate"><span class="pre">parallel_tool_calls=False</span></code> to return at most one
+tool call in Chat Completions and the Responses API. Token usage can still
+include generated calls omitted from automatically parsed responses.</p></li>
+<li><p>Added <code class="docutils literal notranslate"><span class="pre">return_prompt_text</span></code> to Chat Completions for inspecting rendered
+prompts, including <code class="docutils literal notranslate"><span class="pre">prompt_text</span></code> in the first streaming chunk.
+Assistant-message <code class="docutils literal notranslate"><span class="pre">reasoning</span></code> and legacy <code class="docutils literal notranslate"><span class="pre">reasoning_content</span></code> can also
+be passed back to chat templates that support interleaved thinking.</p></li>
+<li><p>Added <code class="docutils literal notranslate"><span class="pre">repetition_detection</span></code> to Completions, Chat Completions, and Python
+<code class="docutils literal notranslate"><span class="pre">SamplingParams</span></code> to stop repeated token patterns. Detection returns
+<code class="docutils literal notranslate"><span class="pre">finish_reason=&quot;repetition&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">stop_reason=&quot;repetition_detected&quot;</span></code>.</p></li>
+<li><p>Added <code class="docutils literal notranslate"><span class="pre">StructuredOutputsParams.max_whitespace_cnt</span></code> to limit consecutive
+whitespace in XGrammar JSON output, including tool calls. Set a server
+default with <code class="docutils literal notranslate"><span class="pre">--structured-outputs-config</span> <span class="pre">'{&quot;max_whitespace_cnt&quot;:</span> <span class="pre">2}'</span></code>;
+whitespace remains unbounded when the setting is omitted.</p></li>
+<li><p>Added <code class="docutils literal notranslate"><span class="pre">--no-enable-output-refiner</span></code> to disable model-specific output-format
+constraints. Disabling the refiner can reduce overhead for complex tool
+schemas but may produce malformed reasoning or tool-call output.</p></li>
+<li><p>Added time-per-output-token monitoring and expanded the histogram
+ranges for time to first token, inter-token latency, and end-to-end
+latency to capture longer requests.</p></li>
+<li><p>Added <code class="docutils literal notranslate"><span class="pre">furiosa_llm_max_pool_usage_percent</span></code> for the busiest cache pool.</p></li>
+<li><p>Added profiling for KV cache offload, reload, and promotion. With the
+runtime profiler active, set <code class="docutils literal notranslate"><span class="pre">FURIOSA_PROFILER_DMA_DETAIL=true</span></code> to
+trace individual DMA transfers.</p></li>
+<li><p>Improved NPU-fault diagnostics with the failing kernel launch, bucket,
+and pipeline stage when available.</p></li>
+</ul>
+</section>
+<section id="bug-fixes">
+<h4>Bug Fixes<a class="headerlink" href="#bug-fixes" title="Link to this heading">#</a></h4>
+<ul class="simple">
+<li><p>Fixed automatic device selection for models with tensor, pipeline, and
+data parallelism, avoiding startup failures on partially occupied devices.</p></li>
+<li><p>Fixed hybrid global/sliding-window KV-cache sizing, including support for
+Gemma 4 31B’s 262,144-token context when memory permits. Explicit
+<code class="docutils literal notranslate"><span class="pre">--max-model-len</span></code> values that exceed capacity now fail with guidance;
+an oversized model default produces a warning and a shorter context limit.</p></li>
+<li><p>Fixed KV cache allocation for data-parallel replicas sharing an RNGD
+chip. Each replica now receives the same cache budget, preventing
+startup failures caused by one replica reserving too much memory.</p></li>
+<li><p>Fixed request stalls and engine shutdowns when
+<code class="docutils literal notranslate"><span class="pre">EXPECTED_AVERAGE_SEQ_LENGTH</span></code> left too little KV cache for
+sliding-window attention.</p></li>
+<li><p>Fixed sliding-window prefix-cache corruption that could produce incorrect
+output or NPU sampling failures after a disaggregated worker switched
+from decoding to prefilling.</p></li>
+<li><p>Fixed a scheduler panic during host-cache eviction and transfer failures
+under heavy L3 backup workloads.</p></li>
+<li><p>Fixed overlap-scheduler shutdowns caused by sampling errors in
+disaggregated serving; the affected request now fails individually.</p></li>
+<li><p>Improved image-cache reuse with equivalent preprocessing settings.
+Fixed vision-encoder failures on padded image batches and Gemma 3 image
+preprocessing with Transformers 5.23.0.</p></li>
+<li><p>Fixed malformed Gemma 4 tool arguments and empty thought markers, Qwen XML
+argument type conversion, and Solar Mini 4 required or named tool calls.</p></li>
+<li><p>Fixed multi-turn reasoning parsing and compact JSON output when whitespace
+is disabled.</p></li>
+<li><p>Fixed streaming failures with byte-fallback tokenizers and trailing
+replacement characters when generation ends with an incomplete character.</p></li>
+</ul>
+</section>
+</section>
+<section id="fxb-and-compiler-tooling">
+<h3>FXB and Compiler Tooling<a class="headerlink" href="#fxb-and-compiler-tooling" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Added multiple FXBs per model repository, selectable with
+<code class="docutils literal notranslate"><span class="pre">--tensor-parallel-size</span></code> and experimental <code class="docutils literal notranslate"><span class="pre">--kv-cache-dtype</span></code>, or Python
+<code class="docutils literal notranslate"><span class="pre">LLM(tensor_parallel_size=...,</span> <span class="pre">kv_cache_dtype=...)</span></code>. These settings select
+an existing compatible bundle; they do not repartition or convert it.</p></li>
+<li><p>Added automatic discovery of compatible FXBs for supported original
+Hugging Face model IDs using the catalog included with the SDK. Override
+the catalog with <code class="docutils literal notranslate"><span class="pre">--fxb-catalog</span></code> or Python <code class="docutils literal notranslate"><span class="pre">LLM(fxb_catalog=...)</span></code>.</p></li>
+<li><p>Improved Hugging Face downloads by using a single revision per repository
+and fetching only the selected FXB. Cached model files and the matching
+bundle can be reused offline with <code class="docutils literal notranslate"><span class="pre">HF_HUB_OFFLINE=1</span></code>.</p></li>
+<li><p>Added <code class="docutils literal notranslate"><span class="pre">fxb</span> <span class="pre">build</span> <span class="pre">--kv-cache-dtype</span></code> to compile registered KV-cache
+precision variants, including Gemma 4 FP8 caching. The selected model must
+provide a build configuration for the requested dtype.</p></li>
+<li><p>Added experimental merged-kernel compilation through
+<code class="docutils literal notranslate"><span class="pre">furiosa-llm</span> <span class="pre">fxb</span> <span class="pre">build</span> <span class="pre">--enable-merged-kernels</span></code> for the supported
+Qwen3-30B-A3B and Qwen3.6-27B presets. The option is disabled by default.</p></li>
+<li><p>Added separate compilation and linking of TCL kernels with
+<code class="docutils literal notranslate"><span class="pre">furiosa-tcc</span> <span class="pre">--target-ir</span> <span class="pre">pcg</span></code> and <code class="docutils literal notranslate"><span class="pre">--link</span></code>.</p></li>
+<li><p>Added a load-time compatibility check for generative FXBs. Rebuild bundles
+with this runtime if they are rejected as incompatible.</p></li>
+</ul>
+</section>
+<section id="device-runtime">
+<h3>Device Runtime<a class="headerlink" href="#device-runtime" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Fixed NPU out-of-memory failures from runtime I/O fragmentation and
+reduced excess weight-memory allocation in multi-chip models.</p></li>
+<li><p>Fixed K-EXAONE startup failures with two pipeline stages across eight
+RNGD chips by reducing shared memory use for runtime I/O.</p></li>
+<li><p>Fixed sampled-token and vision-buffer allocation failures under CPU
+contention and excessive buffer retention during NPU profiling.</p></li>
+<li><p>Fixed device stalls during hardware timer rollover and improved DMA-fault
+reporting with <code class="docutils literal notranslate"><span class="pre">PXI-608</span></code> diagnostics.</p></li>
+<li><p>Improved multi-chip synchronization and timeout diagnostics. Reduced the
+default IPC timeout from 60 to 50 seconds so firmware errors can be
+reported before driver timeouts.</p></li>
+</ul>
+</section>
+</section>
+<section id="breaking-changes-and-compatibility">
+<span id="release2026-5-0-breakingchanges"></span><h2>Breaking Changes and Compatibility<a class="headerlink" href="#breaking-changes-and-compatibility" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><strong>Python and NumPy:</strong> inference now supports Python 3.11 through 3.14;
+Python 3.10 is no longer supported. NumPy now requires <code class="docutils literal notranslate"><span class="pre">numpy</span> <span class="pre">&gt;=</span> <span class="pre">2,</span> <span class="pre">&lt;</span> <span class="pre">3</span></code>.
+FXB compilation with TCL requires Python 3.12 or later. See the
+<a class="reference internal" href="../furiosa_llm/fxb.html#buildingfxb"><span class="std std-ref">FXB build prerequisites</span></a> for installation instructions.
+Inference with precompiled FXBs does not require TCL.</p></li>
+<li><p><strong>NPU sampling:</strong> use <code class="docutils literal notranslate"><span class="pre">--no-enable-npu-sampling</span></code> or Python
+<code class="docutils literal notranslate"><span class="pre">SchedulerConfig(enable_npu_sampling=False)</span></code> for host sampling, including
+when loading a bundle without sampling kernels. The previous
+<code class="docutils literal notranslate"><span class="pre">--experimental-enable-npu-sampling</span></code> flag remains accepted.</p></li>
+<li><p><strong>Multimodal processor options:</strong> <code class="docutils literal notranslate"><span class="pre">mm_processor_kwargs</span></code> now groups options
+by modality. Replace <code class="docutils literal notranslate"><span class="pre">{&quot;min_pixels&quot;:</span> <span class="pre">1024}</span></code> with
+<code class="docutils literal notranslate"><span class="pre">{&quot;image&quot;:</span> <span class="pre">{&quot;min_pixels&quot;:</span> <span class="pre">1024}}</span></code> in CLI, Python, and request settings.
+Request options override defaults within each modality.</p></li>
+<li><p><strong>Structured-output configuration:</strong> <code class="docutils literal notranslate"><span class="pre">--structured-outputs-backend</span></code> is
+deprecated. Use <code class="docutils literal notranslate"><span class="pre">--structured-outputs-config</span> <span class="pre">'{&quot;backend&quot;:</span> <span class="pre">&quot;xgrammar&quot;}'</span></code>
+to select the backend, or set <code class="docutils literal notranslate"><span class="pre">backend</span></code> in each request’s
+<code class="docutils literal notranslate"><span class="pre">structured_outputs</span></code>.</p></li>
+<li><p><strong>Cache metrics:</strong> usage now excludes evictable cached entries and reports
+only pools used by the model. <code class="docutils literal notranslate"><span class="pre">furiosa_llm_kv_cache_usage_percent</span></code> reports
+global-attention usage; use <code class="docutils literal notranslate"><span class="pre">furiosa_llm_swa_kv_cache_usage_percent</span></code> and
+<code class="docutils literal notranslate"><span class="pre">furiosa_llm_state_cache_usage_percent</span></code> for sliding-window and SSM-state
+usage, respectively.</p></li>
+<li><p><strong>Mooncake L3 cache:</strong> 2026.5.0 uses a new storage layout. During a
+rolling upgrade, workers running 2026.4.0 and 2026.5.0 cannot reuse
+each other’s L3 entries. Plan for a cold L3 cache on upgraded workers.
+Each scheduler with L3 enabled also allocates a host transfer buffer
+of 1 GiB by default, in addition to the host KV cache. Set
+<code class="docutils literal notranslate"><span class="pre">L3_TRANSFER_BUFFER_SIZE</span></code> in bytes to adjust it. See the
+<a class="reference internal" href="../furiosa_llm/mooncake_deployment.html#k8smooncakedeployment"><span class="std std-ref">Mooncake deployment guide</span></a>.</p></li>
+<li><p><strong>Prefill/decode disaggregation:</strong> L3 caching and experimental aggressive
+batching are rejected. Unset <code class="docutils literal notranslate"><span class="pre">L3_ENABLED</span></code> and set
+<code class="docutils literal notranslate"><span class="pre">experimental_aggressive_batching=False</span></code> in scheduler configuration.
+Layerwise L2 reload is now supported, but remains incompatible with
+speculative decoding.</p></li>
+<li><p><strong>FXB selection:</strong> automatic repository selection now uses
+<code class="docutils literal notranslate"><span class="pre">fxb-index.json</span></code>. Register older unindexed bundles with <code class="docutils literal notranslate"><span class="pre">fxb</span> <span class="pre">add</span></code> or
+supply <code class="docutils literal notranslate"><span class="pre">--fxb</span></code> / Python <code class="docutils literal notranslate"><span class="pre">LLM(fxb=...)</span></code> explicitly; an index without a
+compatible candidate does not fall back to other sources.</p></li>
+<li><p><strong>FXB builds:</strong> removed <code class="docutils literal notranslate"><span class="pre">--enable-collective-dq</span></code>, CDQ-specific artifacts,
+and <code class="docutils literal notranslate"><span class="pre">--enable-sampler</span></code> / <code class="docutils literal notranslate"><span class="pre">--no-enable-sampler</span></code>. Remove these build
+arguments; sampling kernels are compiled automatically when the model
+provides them.</p></li>
+<li><p><strong>Security dependencies:</strong> raised Python dependency minimums, including
+<code class="docutils literal notranslate"><span class="pre">certifi</span> <span class="pre">&gt;=</span> <span class="pre">2026.10.23</span></code>, and updated Rust certificate-validation and
+trust-store dependencies.</p></li>
+</ul>
+<p>Each model below shares an FXB with another model that has the same
+architecture fingerprint. Starting with SDK 2026.5.0, FuriosaAI no longer
+publishes duplicate FXBs to the separate <code class="docutils literal notranslate"><span class="pre">furiosa-ai</span></code> repositories in
+the left column.</p>
+<p>In launch scripts and applications, pass the original Hugging Face model
+ID from the right column to <code class="docutils literal notranslate"><span class="pre">furiosa-llm</span> <span class="pre">serve</span></code> or Python <code class="docutils literal notranslate"><span class="pre">LLM</span></code>.
+Furiosa-LLM loads the weights from the original repository and
+<a class="reference internal" href="../furiosa_llm/fxb.html#fxbselection"><span class="std std-ref">automatically finds the shared FXB</span></a>.</p>
+<div class="pst-scrollable-table-container"><table class="table" id="id1">
+<caption><span class="caption-text">Model ID migration</span><a class="headerlink" href="#id1" title="Link to this table">#</a></caption>
+<colgroup>
+<col style="width: 50.0%" />
+<col style="width: 50.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Previous model ID</p></th>
+<th class="head"><p>Model ID in 2026.5.0</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">furiosa-ai/Qwen3-30B-A3B-Thinking-2507-FP8</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Qwen/Qwen3-30B-A3B-Thinking-2507-FP8</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">furiosa-ai/Qwen3-Coder-30B-A3B-Instruct-FP8</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Qwen/Qwen3-Coder-30B-A3B-Instruct-FP8</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">furiosa-ai/Qwen3-VL-2B-Thinking</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Qwen/Qwen3-VL-2B-Thinking</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">furiosa-ai/Qwen3-VL-4B-Thinking</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Qwen/Qwen3-VL-4B-Thinking</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">furiosa-ai/Qwen3-VL-32B-Thinking</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Qwen/Qwen3-VL-32B-Thinking</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="index.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">What’s New</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="release-2026.4.0.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Furiosa SDK Release 2026.4.0</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> 
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#highlights">Highlights</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#linear-attention-with-kv-and-ssm-caching">Linear Attention with KV and SSM Caching</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#expanded-model-and-modality-support">Expanded Model and Modality Support</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#automatic-fxb-discovery-by-architecture-fingerprint">Automatic FXB Discovery by Architecture Fingerprint</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#serving-performance-and-memory-efficiency">Serving Performance and Memory Efficiency</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#openai-api-and-structured-output-improvements">OpenAI API and Structured Output Improvements</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#python-3-11-is-now-the-minimum-version">Python 3.11 Is Now the Minimum Version</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#all-changes">All Changes</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#furiosa-llm">Furiosa-LLM</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#model-support">Model Support</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#audio-and-video">Audio and Video</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#engine-and-performance">Engine and Performance</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#caching-and-experimental-decoding">Caching and Experimental Decoding</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#api-and-usability">API and Usability</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#bug-fixes">Bug Fixes</a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fxb-and-compiler-tooling">FXB and Compiler Tooling</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#device-runtime">Device Runtime</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#breaking-changes-and-compatibility">Breaking Changes and Compatibility</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By FuriosaAI, Inc.
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026 FuriosaAI Inc.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
