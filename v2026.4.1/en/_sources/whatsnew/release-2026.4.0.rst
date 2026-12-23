@@ -25,7 +25,8 @@ offloading. HiCache extends prefix reuse beyond NPU memory to host memory and
 optional external shared storage, with **Mooncake** as the first supported
 storage backend.
 
-New model support includes **Gemma 4** and **EXAONE 4.5 with MTP**.
+New model support includes **Gemma 4** and **EXAONE 4.5**.
+Multi-token prediction (MTP) is available as an experimental feature only for **EXAONE 4.5**.
 The pooling model lineup expands with
 **BGE-M3**, **E5-Mistral**, **BGE Reranker v2 M3**, and **Harrier OSS v1** for
 embedding and reranking workloads. Existing model families gain additional
