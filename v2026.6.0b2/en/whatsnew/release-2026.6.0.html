@@ -460,15 +460,14 @@ This section covers changes since <a class="reference internal" href="#release20
 <li><p>Added experimental support for <strong>Infinity-Parser2-Pro-FP8</strong> for document
 parsing with image and text input on two RNGD cards. Disable thinking for
 document-parsing requests.</p></li>
-<li><p>Added contributed <strong>Gemma 4 12B</strong> support for text, image, and audio input
-on one RNGD card. This model requires a local FXB build; a prebuilt bundle
-is not provided.</p></li>
+<li><p>Added <strong>Gemma 4 12B</strong> support for text, image, and audio input
+on one RNGD card.</p></li>
 <li><p>Added an experimental FP8 KV-cache variant for <strong>Gemma 4 31B FP8</strong> on
 four RNGD cards, selected with <code class="docutils literal notranslate"><span class="pre">--kv-cache-dtype</span> <span class="pre">fp8</span></code>. BF16 remains the
 default KV-cache dtype.</p></li>
-<li><p>Added four-PE builds for <strong>Qwen3-Embedding-0.6B</strong> and
-<strong>harrier-oss-v1-0.6b</strong>, allowing each model to use half an RNGD card.
-These variants require a local FXB build.</p></li>
+<li><p>Added support for running <strong>Qwen3-Embedding-0.6B</strong> and
+<strong>harrier-oss-v1-0.6b</strong> on four PEs, allowing each model to use half an
+RNGD card.</p></li>
 </ul>
 </section>
 <section id="api-usability">
@@ -509,8 +508,8 @@ experimental <code class="docutils literal notranslate"><span class="pre">--kv-c
 <code class="docutils literal notranslate"><span class="pre">LLM(tensor_parallel_size=...,</span> <span class="pre">kv_cache_dtype=...)</span></code>. These settings select
 an existing compatible bundle; they do not repartition or convert it.</p></li>
 <li><p>Added experimental GPT-OSS-120B W4A8 MoE compilation with
-<code class="docutils literal notranslate"><span class="pre">fxb</span> <span class="pre">build</span> <span class="pre">--enable-moe-w4a8</span></code>. Build a compatible FXB and select it with
-the serving option <code class="docutils literal notranslate"><span class="pre">--enable-moe-w4a8</span></code> or Python
+<code class="docutils literal notranslate"><span class="pre">fxb</span> <span class="pre">build</span> <span class="pre">--enable-moe-w4a8</span></code>. Select W4A8 MoE with the serving option
+<code class="docutils literal notranslate"><span class="pre">--enable-moe-w4a8</span></code> or Python
 <code class="docutils literal notranslate"><span class="pre">LLM(enable_moe_w4a8=True)</span></code>; the option is disabled by default.</p></li>
 </ul>
 </section>
@@ -577,8 +576,8 @@ for linear attention models. This section covers changes since
 <ul class="simple">
 <li><p>Added text embeddings for <code class="docutils literal notranslate"><span class="pre">google/embeddinggemma-2</span></code> through
 <code class="docutils literal notranslate"><span class="pre">/v1/embeddings</span></code>. Image and audio embeddings are unsupported.</p></li>
-<li><p>Added contributed vision-language support for <code class="docutils literal notranslate"><span class="pre">google/medgemma-27b-it</span></code>
-on four RNGD cards. A custom FXB build is required in this beta.</p></li>
+<li><p>Added vision-language support for <code class="docutils literal notranslate"><span class="pre">google/medgemma-27b-it</span></code>
+on four RNGD cards.</p></li>
 </ul>
 </section>
 <section id="audio-transcription">
@@ -652,13 +651,12 @@ published on November 25, 2026, the last release before this beta.</p>
 <section id="id7">
 <h4>Model Support<a class="headerlink" href="#id7" title="Link to this heading">#</a></h4>
 <ul class="simple">
-<li><p>Added contributed support for <strong>Mi:dm 2.0 Base Instruct</strong> on one RNGD
-card and <strong>Ripple-65B-Preview-NVFP4</strong> on four cards. Both require a
-locally built FXB.</p></li>
-<li><p>Added <strong>olmOCR-2-7B-1025-FP8</strong> for document OCR on one RNGD card with a
-locally built FXB. Use one page image per request and set
+<li><p>Added support for <strong>Mi:dm 2.0 Base Instruct</strong> on one RNGD
+card and <strong>Ripple-65B-Preview-NVFP4</strong> on four cards.</p></li>
+<li><p>Added <strong>olmOCR-2-7B-1025-FP8</strong> for document OCR on one RNGD card.
+Use one page image per request and set
 <code class="docutils literal notranslate"><span class="pre">--mm-processor-kwargs</span> <span class="pre">'{&quot;image&quot;:</span> <span class="pre">{&quot;max_pixels&quot;:</span> <span class="pre">1223040}}'</span></code>.</p></li>
-<li><p>Added a prebuilt two-card configuration for <strong>Gemma 4 31B FP8</strong> with a
+<li><p>Added a two-card configuration for <strong>Gemma 4 31B FP8</strong> with a
 65,536-token context. Select
 <code class="docutils literal notranslate"><span class="pre">furiosa-ai/gemma-4-31B-it-FP8-block-2chips</span></code> in this beta.</p></li>
 </ul>

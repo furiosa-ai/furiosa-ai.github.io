@@ -33,15 +33,14 @@ Model Support
 * Added experimental support for **Infinity-Parser2-Pro-FP8** for document
   parsing with image and text input on two RNGD cards. Disable thinking for
   document-parsing requests.
-* Added contributed **Gemma 4 12B** support for text, image, and audio input
-  on one RNGD card. This model requires a local FXB build; a prebuilt bundle
-  is not provided.
+* Added **Gemma 4 12B** support for text, image, and audio input
+  on one RNGD card.
 * Added an experimental FP8 KV-cache variant for **Gemma 4 31B FP8** on
   four RNGD cards, selected with ``--kv-cache-dtype fp8``. BF16 remains the
   default KV-cache dtype.
-* Added four-PE builds for **Qwen3-Embedding-0.6B** and
-  **harrier-oss-v1-0.6b**, allowing each model to use half an RNGD card.
-  These variants require a local FXB build.
+* Added support for running **Qwen3-Embedding-0.6B** and
+  **harrier-oss-v1-0.6b** on four PEs, allowing each model to use half an
+  RNGD card.
 
 
 API & Usability
@@ -89,8 +88,8 @@ FXB & Compiler Tooling
   ``LLM(tensor_parallel_size=..., kv_cache_dtype=...)``. These settings select
   an existing compatible bundle; they do not repartition or convert it.
 * Added experimental GPT-OSS-120B W4A8 MoE compilation with
-  ``fxb build --enable-moe-w4a8``. Build a compatible FXB and select it with
-  the serving option ``--enable-moe-w4a8`` or Python
+  ``fxb build --enable-moe-w4a8``. Select W4A8 MoE with the serving option
+  ``--enable-moe-w4a8`` or Python
   ``LLM(enable_moe_w4a8=True)``; the option is disabled by default.
 
 
@@ -163,8 +162,8 @@ Model Support
 
 * Added text embeddings for ``google/embeddinggemma-2`` through
   ``/v1/embeddings``. Image and audio embeddings are unsupported.
-* Added contributed vision-language support for ``google/medgemma-27b-it``
-  on four RNGD cards. A custom FXB build is required in this beta.
+* Added vision-language support for ``google/medgemma-27b-it``
+  on four RNGD cards.
 
 
 Audio Transcription
@@ -243,13 +242,12 @@ All Changes
 Model Support
 ~~~~~~~~~~~~~
 
-* Added contributed support for **Mi:dm 2.0 Base Instruct** on one RNGD
-  card and **Ripple-65B-Preview-NVFP4** on four cards. Both require a
-  locally built FXB.
-* Added **olmOCR-2-7B-1025-FP8** for document OCR on one RNGD card with a
-  locally built FXB. Use one page image per request and set
+* Added support for **Mi:dm 2.0 Base Instruct** on one RNGD
+  card and **Ripple-65B-Preview-NVFP4** on four cards.
+* Added **olmOCR-2-7B-1025-FP8** for document OCR on one RNGD card.
+  Use one page image per request and set
   ``--mm-processor-kwargs '{"image": {"max_pixels": 1223040}}'``.
-* Added a prebuilt two-card configuration for **Gemma 4 31B FP8** with a
+* Added a two-card configuration for **Gemma 4 31B FP8** with a
   65,536-token context. Select
   ``furiosa-ai/gemma-4-31B-it-FP8-block-2chips`` in this beta.
 
